@@ -15,7 +15,7 @@ addEventListener('hashchange',()=>location.reload())
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt','encrypt'])
  const opts=(iv,i)=>({name:'AES-GCM',iv,additionalData:enc.encode('atlas-'+i)})
  const open=(b,i)=>crypto.subtle.decrypt(opts(b.slice(0,12),i),key,b.slice(12))
- async function load(i){const res=await fetch('./'+i+'.bin?v=4301',{credentials:'omit',redirect:'error'});if(!res.ok)throw Error();return open(new Uint8Array(await res.arrayBuffer()),i)}
+ async function load(i){const res=await fetch('./'+i+'.bin?v=4302',{credentials:'omit',redirect:'error'});if(!res.ok)throw Error();return open(new Uint8Array(await res.arrayBuffer()),i)}
  const app=await load(0)
  const art=await load(8).catch(()=>null)
  if(art){const icon="data:image/png;base64,"+to64(new Uint8Array(art));for(const el of document.querySelectorAll("link[rel=apple-touch-icon],link[rel=icon]")){el.sizes.value="180x180";el.href=icon}}
